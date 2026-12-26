@@ -1,0 +1,1508 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 9.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"AppendTo", "[", 
+   RowBox[{"$Path", ",", 
+    RowBox[{"NotebookDirectory", "[", "]"}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{3.61035273599465*^9, 3.610352740808815*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"<<", "QuasiTriviality.m"}]], "Input",
+ CellChangeTimes->{
+  3.610352750141103*^9, {3.625911721238968*^9, 3.625911721901664*^9}}],
+
+Cell[BoxData["\<\"QuasiTriviality: A Mathematica-package for calculating and \
+performing quasi-triviality transformations. Written by Joel Ekstrand, \
+joel.ekstrand@sissa.it / joel@fejston.se.\"\>"], "Print",
+ CellChangeTimes->{3.618302904884611*^9, 3.618303248988998*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example: the KdV Equation", "Section",
+ CellChangeTimes->{{3.564141732844264*^9, 3.564141747320654*^9}}],
+
+Cell["\<\
+The KdV equation tells us that the time evolulution of the dependent variable \
+u is given by the following:\
+\>", "Text",
+ CellChangeTimes->{{3.564141756187571*^9, 3.5641418983177967`*^9}, {
+  3.564141955932213*^9, 3.5641419561559153`*^9}, {3.564142040316718*^9, 
+  3.564142105328576*^9}, {3.610359952409568*^9, 3.6103599525940742`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"KdV", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"u", "[", "x", "]"}], " ", 
+     RowBox[{
+      SuperscriptBox["u", "\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{
+     FractionBox["1", "12"], " ", 
+     SuperscriptBox["\[Epsilon]", "2"], " ", 
+     RowBox[{
+      SuperscriptBox["u", 
+       TagBox[
+        RowBox[{"(", "3", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", "5"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.5629162142385187`*^9, 3.562916220477416*^9}, {
+   3.5641420811227627`*^9, 3.564142085963138*^9}, {3.610352972565547*^9, 
+   3.6103529804382753`*^9}, {3.6103530296785107`*^9, 3.610353030373279*^9}, 
+   3.610359948343573*^9, {3.610362384363494*^9, 3.6103623849312077`*^9}, {
+   3.610364080553206*^9, 3.6103641060327253`*^9}}],
+
+Cell["\<\
+We add the O[\[Epsilon]]^5-term to indicate that we want to do the \
+calculations up to that order. Let us calculate the reducing transformation \
+for KdV:\
+\>", "Text",
+ CellChangeTimes->{{3.5641419023322983`*^9, 3.5641419448430433`*^9}, {
+  3.564142114008604*^9, 3.564142152783773*^9}, {3.6103530336756887`*^9, 
+  3.6103530630826178`*^9}, {3.610353535087419*^9, 3.610353535264564*^9}, {
+  3.610359956937663*^9, 3.610359987600659*^9}, {3.610364110166638*^9, 
+  3.6103641121503487`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"redTrans", "=", 
+  RowBox[{"reducingTransformation", "[", " ", 
+   RowBox[{"KdV", ",", 
+    RowBox[{"u", "[", "x", "]"}], ",", "x", ",", 
+    RowBox[{"calcWithInitialCondition", "\[Rule]", "False"}]}], 
+   "]"}]}]], "Input",
+ CellChangeTimes->{{3.6103530726152*^9, 3.610353088466742*^9}, {
+  3.6103551577205677`*^9, 3.61035516631819*^9}, {3.6103599962734118`*^9, 
+  3.6103600027705393`*^9}, {3.61036445133186*^9, 3.6103644592126703`*^9}, {
+  3.6103646274332447`*^9, 3.610364628573174*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{"u", "[", "x", "]"}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], "2"], 
+       RowBox[{"24", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"]}]], "-", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "3", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"24", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "2"]}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], "5"], 
+       RowBox[{"72", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "6"]}]], "-", 
+      FractionBox[
+       RowBox[{"11", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"288", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"]}]], "+", 
+      FractionBox[
+       RowBox[{"7", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", 
+           TagBox[
+            RowBox[{"(", "3", ")"}],
+            Derivative],
+           MultilineFunction->None], "[", "x", "]"}], "2"]}], 
+       RowBox[{"384", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"60", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "-", 
+      FractionBox[
+       RowBox[{"37", " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"5760", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "-", 
+      FractionBox[
+       RowBox[{"29", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "5", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"5760", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "6", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"1152", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "4"]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 0, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 0, {
+    $CellContext`u[$CellContext`x], 
+    0, (Rational[1, 24] Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^2 + (Rational[-1, 24]/
+      Derivative[1][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x], 
+    0, (Rational[1, 72] Derivative[1][$CellContext`u][$CellContext`x]^(-6)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^5 + ((Rational[-11, 288] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-5)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^3) 
+     Derivative[
+      3][$CellContext`u][$CellContext`x] + ((Rational[7, 384] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x]^2 + ((Rational[1, 60] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^2) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[-37, 5760] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[3][$CellContext`u][$CellContext`x]) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[-29, 5760] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[5][$CellContext`u][$CellContext`x] + (Rational[1, 1152] 
+      Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[6][$CellContext`u][$CellContext`x]}, 0, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.618302905453906*^9, 3.6183032494879837`*^9}]
+}, Open  ]],
+
+Cell["The inverse of this transformation is given by", "Text",
+ CellChangeTimes->{{3.564142218243656*^9, 3.564142278347039*^9}, {
+  3.564142465639134*^9, 3.56414250642134*^9}, {3.610360018210717*^9, 
+  3.610360025432122*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"invTrans", "=", 
+  RowBox[{"invertMiura", "[", 
+   RowBox[{"redTrans", ",", "x"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.610354816129937*^9, 3.610354816497863*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{"u", "[", "x", "]"}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"], 
+        RowBox[{"24", " ", 
+         SuperscriptBox[
+          RowBox[{
+           SuperscriptBox["u", "\[Prime]",
+            MultilineFunction->None], "[", "x", "]"}], "2"]}]]}], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "3", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"24", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "2"]}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], "5"], 
+       RowBox[{"18", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "6"]}]], "-", 
+      FractionBox[
+       RowBox[{"35", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"288", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"]}]], "+", 
+      FractionBox[
+       RowBox[{"19", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", 
+           TagBox[
+            RowBox[{"(", "3", ")"}],
+            Derivative],
+           MultilineFunction->None], "[", "x", "]"}], "2"]}], 
+       RowBox[{"384", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "+", 
+      FractionBox[
+       RowBox[{"17", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"480", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "-", 
+      FractionBox[
+       RowBox[{"73", " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"5760", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "-", 
+      FractionBox[
+       RowBox[{"41", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "5", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"5760", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "6", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"1152", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "4"]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 0, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 0, {
+    $CellContext`u[$CellContext`x], 
+    0, (Rational[-1, 24] Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^2 + (Rational[1, 24]/
+      Derivative[1][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x], 
+    0, (Rational[1, 18] Derivative[1][$CellContext`u][$CellContext`x]^(-6)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^5 + ((Rational[-35, 288] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-5)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^3) 
+     Derivative[
+      3][$CellContext`u][$CellContext`x] + ((Rational[19, 384] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x]^2 + ((Rational[17, 480] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^2) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[-73, 5760] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[3][$CellContext`u][$CellContext`x]) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[-41, 5760] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[5][$CellContext`u][$CellContext`x] + (Rational[1, 1152] 
+      Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[6][$CellContext`u][$CellContext`x]}, 0, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.6183029055307693`*^9, 3.618303249542095*^9}]
+}, Open  ]],
+
+Cell["\<\
+The vector field corresponding to the transformation is calculated by\
+\>", "Text",
+ CellChangeTimes->{{3.564142218243656*^9, 3.564142278347039*^9}, {
+  3.564142465639134*^9, 3.56414250642134*^9}, {3.610360018210717*^9, 
+  3.6103600880949183`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"redVector", "=", 
+  RowBox[{"getVectorFromTransformation", "[", 
+   RowBox[{"redTrans", ",", "x"}], "]"}]}]], "Input"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], "2"], 
+       RowBox[{"24", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"]}]], "-", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "3", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"24", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "2"]}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"], 
+        RowBox[{"48", " ", 
+         SuperscriptBox[
+          RowBox[{
+           SuperscriptBox["u", "\[Prime]",
+            MultilineFunction->None], "[", "x", "]"}], "6"]}]]}], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"24", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"]}]], "-", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", 
+           TagBox[
+            RowBox[{"(", "3", ")"}],
+            Derivative],
+           MultilineFunction->None], "[", "x", "]"}], "2"]}], 
+       RowBox[{"64", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "-", 
+      FractionBox[
+       RowBox[{"3", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"320", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"320", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "5", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"960", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "4"]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 2, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 
+   0, {(Rational[1, 24] Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^2 + (Rational[-1, 24]/
+      Derivative[1][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x], 
+    0, (Rational[-1, 48] Derivative[1][$CellContext`u][$CellContext`x]^(-6)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^5 + ((Rational[1, 24] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-5)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^3) 
+     Derivative[
+      3][$CellContext`u][$CellContext`x] + ((Rational[-1, 64] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x]^2 + ((Rational[-3, 320] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^2) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[1, 320] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[3][$CellContext`u][$CellContext`x]) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[1, 960] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[5][$CellContext`u][$CellContext`x]}, 2, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.618302905594516*^9, 3.61830324960983*^9}]
+}, Open  ]],
+
+Cell["\<\
+We could alternatively calculate this vector field directly from the flow \
+equation, which is generally faster than calculating the actual coordinate \
+transformation, but slower if the reducing transformation already is known:\
+\>", "Text",
+ CellChangeTimes->{{3.564142218243656*^9, 3.564142278347039*^9}, {
+  3.564142465639134*^9, 3.56414250642134*^9}, {3.610360018210717*^9, 
+  3.6103600880949183`*^9}, {3.618302294439747*^9, 3.618302365156315*^9}, {
+  3.618302423464127*^9, 3.618302446243237*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"reducingVector", "[", " ", 
+  RowBox[{"KdV", ",", 
+   RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]], "Input"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], "2"], 
+       RowBox[{"24", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"]}]], "-", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox["u", 
+         TagBox[
+          RowBox[{"(", "3", ")"}],
+          Derivative],
+         MultilineFunction->None], "[", "x", "]"}], 
+       RowBox[{"24", " ", 
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "2"]}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"], 
+        RowBox[{"48", " ", 
+         SuperscriptBox[
+          RowBox[{
+           SuperscriptBox["u", "\[Prime]",
+            MultilineFunction->None], "[", "x", "]"}], "6"]}]]}], "+", 
+      FractionBox[
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"24", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "5"]}]], "-", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", 
+           TagBox[
+            RowBox[{"(", "3", ")"}],
+            Derivative],
+           MultilineFunction->None], "[", "x", "]"}], "2"]}], 
+       RowBox[{"64", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "-", 
+      FractionBox[
+       RowBox[{"3", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"320", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "4"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "3", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "4", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"320", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]], "+", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["u", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "x", "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["u", 
+          TagBox[
+           RowBox[{"(", "5", ")"}],
+           Derivative],
+          MultilineFunction->None], "[", "x", "]"}]}], 
+       RowBox[{"960", " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["u", "\[Prime]",
+           MultilineFunction->None], "[", "x", "]"}], "3"]}]]}], ")"}], " ", 
+    SuperscriptBox["\[Epsilon]", "4"]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 2, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 
+   0, {(Rational[1, 24] Derivative[1][$CellContext`u][$CellContext`x]^(-2)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^2 + (Rational[-1, 24]/
+      Derivative[1][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x], 
+    0, (Rational[-1, 48] Derivative[1][$CellContext`u][$CellContext`x]^(-6)) 
+     Derivative[2][$CellContext`u][$CellContext`x]^5 + ((Rational[1, 24] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-5)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^3) 
+     Derivative[
+      3][$CellContext`u][$CellContext`x] + ((Rational[-1, 64] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[3][$CellContext`u][$CellContext`x]^2 + ((Rational[-3, 320] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-4)) 
+      Derivative[2][$CellContext`u][$CellContext`x]^2) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[1, 320] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[3][$CellContext`u][$CellContext`x]) 
+     Derivative[
+      4][$CellContext`u][$CellContext`x] + ((Rational[1, 960] 
+       Derivative[1][$CellContext`u][$CellContext`x]^(-3)) 
+      Derivative[2][$CellContext`u][$CellContext`x]) 
+     Derivative[5][$CellContext`u][$CellContext`x]}, 2, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.6183029056966457`*^9, 3.618303249690465*^9}]
+}, Open  ]],
+
+Cell["\<\
+We can confirm that this vector field reduces KdV to the dispersion-less form:\
+\>", "Text",
+ CellChangeTimes->{{3.564142218243656*^9, 3.564142278347039*^9}, {
+  3.564142465639134*^9, 3.56414250642134*^9}, {3.610360018210717*^9, 
+  3.6103601409732018`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"dispLessEq", "=", 
+  RowBox[{"transformVector", "[", 
+   RowBox[{
+    RowBox[{"-", "redVector"}], ",", "KdV", ",", 
+    RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.610354911968843*^9, 3.610354912798788*^9}, {
+  3.6103550221512003`*^9, 3.610355028319253*^9}, {3.610355094216237*^9, 
+  3.610355122267333*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{"u", "[", "x", "]"}], " ", 
+    RowBox[{
+     SuperscriptBox["u", "\[Prime]",
+      MultilineFunction->None], "[", "x", "]"}]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 0, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 
+   0, {$CellContext`u[$CellContext`x] 
+    Derivative[1][$CellContext`u][$CellContext`x]}, 0, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.61830290604538*^9, 3.618303249749114*^9}]
+}, Open  ]],
+
+Cell["\<\
+and vice verse, the dispersion-less equation is transformed to KdV:\
+\>", "Text",
+ CellChangeTimes->{{3.564142218243656*^9, 3.564142278347039*^9}, {
+  3.564142465639134*^9, 3.56414250642134*^9}, {3.610360018210717*^9, 
+  3.6103601873725224`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"transformVector", "[", 
+  RowBox[{"redVector", ",", "dispLessEq", ",", 
+   RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]], "Input",
+ CellChangeTimes->{{3.610355108917179*^9, 3.610355129931671*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{"u", "[", "x", "]"}], " ", 
+    RowBox[{
+     SuperscriptBox["u", "\[Prime]",
+      MultilineFunction->None], "[", "x", "]"}]}], "+", 
+   RowBox[{
+    FractionBox["1", "12"], " ", 
+    RowBox[{
+     SuperscriptBox["u", 
+      TagBox[
+       RowBox[{"(", "3", ")"}],
+       Derivative],
+      MultilineFunction->None], "[", "x", "]"}], " ", 
+    SuperscriptBox["\[Epsilon]", "2"]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "5"],
+    SeriesData[$CellContext`\[Epsilon], 0, {}, 0, 5, 1],
+    Editable->False]}],
+  SeriesData[$CellContext`\[Epsilon], 
+   0, {$CellContext`u[$CellContext`x] 
+    Derivative[1][$CellContext`u][$CellContext`x], 0, Rational[1, 12] 
+    Derivative[3][$CellContext`u][$CellContext`x]}, 0, 5, 1],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.618302906111874*^9, 3.618303249807007*^9}]
+}, Open  ]],
+
+Cell[TextData[{
+ "We want to calculate the possible Hamiltonian structures. The \
+dispersion-less structure must be of the form \[LineSeparator]\n",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"2", " ", "\[Lambda]", " ", 
+    RowBox[{"\[Phi]", "[", 
+     RowBox[{"u", "[", "x", "]"}], "]"}]}], "+", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["u", "\[Prime]",
+      MultilineFunction->None], "[", "x", "]"}], " ", 
+    RowBox[{
+     SuperscriptBox["\[Phi]", "\[Prime]",
+      MultilineFunction->None], "[", 
+     RowBox[{"u", "[", "x", "]"}], "]"}]}]}]],
+  CellChangeTimes->{3.610360257386732*^9}],
+ "\[LineSeparator]for some unknown function \[Phi]. Here the powers of \
+\[Lambda] represent the number of derivatives in the Hamiltonian structure, \
+meaning that the above expression correspond to the operator\n",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{"2", " ", 
+    RowBox[{"\[Phi]", "[", 
+     RowBox[{"u", "[", "x", "]"}], "]"}], " ", "D_x"}], " ", "+", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["u", "\[Prime]",
+      MultilineFunction->None], "[", "x", "]"}], " ", 
+    RowBox[{
+     SuperscriptBox["\[Phi]", "\[Prime]",
+      MultilineFunction->None], "[", 
+     RowBox[{"u", "[", "x", "]"}], "]"}]}]}]],
+  CellChangeTimes->{3.610360257386732*^9}],
+ "\nWe make this ansatz, and transform this structure with the vector field  \
+redVector:"
+}], "Text",
+ CellChangeTimes->{{3.5641426062089453`*^9, 3.564142711472187*^9}, {
+  3.564142745520485*^9, 3.564142753669773*^9}, {3.570351482500765*^9, 
+  3.570351482692601*^9}, {3.610360224357546*^9, 3.6103603299939547`*^9}, {
+  3.610360535976021*^9, 3.610360539431497*^9}, {3.6183024950500526`*^9, 
+  3.618302753980617*^9}, {3.627295370777719*^9, 3.627295395686879*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"transformedHamOp", "=", 
+   RowBox[{"transformHamiltonianOperator", "[", 
+    RowBox[{"redVector", ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"2", "\[Lambda]", "#"}], "+", 
+          RowBox[{"D", "[", 
+           RowBox[{"#", ",", "x"}], "]"}]}], "&"}], ")"}], "[", 
+       RowBox[{"\[Phi]", "[", 
+        RowBox[{"u", "[", "x", "]"}], "]"}], "]"}], "+", 
+      RowBox[{
+       RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", 
+       RowBox[{"redVector", "[", 
+        RowBox[{"[", "5", "]"}], "]"}]}]}], ",", 
+     RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.6103582240800734`*^9, 3.610358241564808*^9}, {
+   3.6103583119731417`*^9, 3.610358312099369*^9}, 3.610358360984069*^9, {
+   3.610358424037057*^9, 3.610358424229136*^9}, {3.6103585333671494`*^9, 
+   3.6103585396966677`*^9}, 3.6103603389589043`*^9}],
+
+Cell["\<\
+We extract the equations for \[Phi], in order for the transformedHamOp to be \
+a series in \[Lambda] with the coefficients being differential polynomials:\
+\>", "Text",
+ CellChangeTimes->{{3.610360362095826*^9, 3.610360440839926*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"bracketEquations", "=", 
+  RowBox[{
+   RowBox[{"extractEquationsFromExpression", "[", 
+    RowBox[{"transformedHamOp", ",", 
+     RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}], "/.", 
+   RowBox[{
+    RowBox[{"u", "[", "x", "]"}], "\[Rule]", "u"}]}]}]], "Input",
+ CellChangeTimes->{{3.610358578169531*^9, 3.6103586479094067`*^9}, {
+  3.610358689708777*^9, 3.610358729448518*^9}, {3.610358879346546*^9, 
+  3.610358881752378*^9}, {3.610358939625436*^9, 3.610358941231484*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["\[Phi]", "\[Prime]\[Prime]",
+      MultilineFunction->None], "[", "u", "]"}], "\[Equal]", "0"}], ",", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["\[Phi]", 
+      TagBox[
+       RowBox[{"(", "3", ")"}],
+       Derivative],
+      MultilineFunction->None], "[", "u", "]"}], "\[Equal]", "0"}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{3.6183029064241467`*^9, 3.61830325032666*^9}]
+}, Open  ]],
+
+Cell["Let us solve the first one :", "Text",
+ CellChangeTimes->{{3.564142827961241*^9, 3.564142836732283*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"KdVphiSol", "=", 
+  RowBox[{
+   RowBox[{"DSolve", "[", 
+    RowBox[{
+     RowBox[{"bracketEquations", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], ",", "\[Phi]", ",", "u"}], "]"}], "//", 
+   "Flatten"}]}]], "Input",
+ CellChangeTimes->{{3.5641427591551456`*^9, 3.564142800809477*^9}, {
+  3.564142985834704*^9, 3.564142986531809*^9}, {3.564143107280799*^9, 
+  3.5641431092267714`*^9}, {3.610360466497876*^9, 3.6103604698812523`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\[Phi]", "\[Rule]", 
+   RowBox[{"Function", "[", 
+    RowBox[{
+     RowBox[{"{", "u", "}"}], ",", 
+     RowBox[{
+      RowBox[{"C", "[", "1", "]"}], "+", 
+      RowBox[{"u", " ", 
+       RowBox[{"C", "[", "2", "]"}]}]}]}], "]"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.618302906482171*^9, 3.618303250376083*^9}]
+}, Open  ]],
+
+Cell["\<\
+This solution is a obviously a solution to the second equation as well :\
+\>", "Text",
+ CellChangeTimes->{{3.564142811318852*^9, 3.564142861980254*^9}, {
+  3.610362240222543*^9, 3.610362253659692*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"bracketEquations", "/.", "KdVphiSol"}]], "Input",
+ CellChangeTimes->{{3.564142872134573*^9, 3.564142876166648*^9}, 
+   3.564142989826486*^9, {3.6103604765684433`*^9, 3.6103604791191473`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{3.618302906566978*^9, 3.6183032504341*^9}]
+}, Open  ]],
+
+Cell["\<\
+To find the Hamiltonian structures, we apply the solution to transformedHamOp \
+:\
+\>", "Text",
+ CellChangeTimes->{{3.564142882142037*^9, 3.564142908299411*^9}, {
+   3.564142961636348*^9, 3.56414297278796*^9}, {3.564143004141019*^9, 
+   3.564143006743935*^9}, 3.6103604916121883`*^9}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"transformedHamOp", "/.", "KdVphiSol"}], "//", 
+  RowBox[{
+   RowBox[{"Collect", "[", 
+    RowBox[{"#", ",", 
+     RowBox[{"C", "[", "_", "]"}]}], "]"}], "&"}]}]], "Input",
+ CellChangeTimes->{
+  3.5641430273723583`*^9, {3.564143074426118*^9, 3.564143085775077*^9}, 
+   3.610360494275991*^9}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"2", " ", "\[Lambda]", " ", 
+   RowBox[{"C", "[", "1", "]"}]}], "+", 
+  RowBox[{
+   RowBox[{"C", "[", "2", "]"}], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     FractionBox[
+      RowBox[{
+       SuperscriptBox["\[Epsilon]", "2"], " ", 
+       SuperscriptBox["\[Lambda]", "3"]}], "4"], "+", 
+     RowBox[{"2", " ", "\[Lambda]", " ", 
+      RowBox[{"u", "[", "x", "]"}]}], "+", 
+     RowBox[{
+      SuperscriptBox["u", "\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}]}], ")"}]}]}]], "Output",
+ CellChangeTimes->{3.618302906632043*^9, 3.618303250486186*^9}]
+}, Open  ]],
+
+Cell["\<\
+We have found the two Hamiltonian structures of the KdV equation.\
+\>", "Text",
+ CellChangeTimes->{{3.564143126317213*^9, 3.564143129732079*^9}, {
+  3.564143170356941*^9, 3.564143203740438*^9}, {3.6103622114436417`*^9, 
+  3.610362211707858*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example: the Sawada - Kotera equation", "Section",
+ CellChangeTimes->{{3.570351600835281*^9, 3.570351602865685*^9}, {
+  3.57035177891677*^9, 3.570351803687825*^9}}],
+
+Cell["\<\
+The Sawada - Kotera equation says that the time derivative of w is given by: \
+\
+\>", "Text",
+ CellChangeTimes->{{3.570351841058977*^9, 3.570351861956524*^9}, {
+  3.570351927392057*^9, 3.5703519482705317`*^9}, {3.575709500116186*^9, 
+  3.575709520017453*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"SK", "=", 
+   RowBox[{
+    RowBox[{"5", " ", 
+     SuperscriptBox[
+      RowBox[{"w", "[", "x", "]"}], "2"], " ", 
+     RowBox[{
+      SuperscriptBox["w", "\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{"5", " ", 
+     SuperscriptBox["\[Epsilon]", "2"], " ", 
+     RowBox[{
+      SuperscriptBox["w", "\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}], " ", 
+     RowBox[{
+      SuperscriptBox["w", "\[Prime]\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{"5", " ", 
+     SuperscriptBox["\[Epsilon]", "2"], " ", 
+     RowBox[{"w", "[", "x", "]"}], " ", 
+     RowBox[{
+      SuperscriptBox["w", 
+       TagBox[
+        RowBox[{"(", "3", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{
+     SuperscriptBox["\[Epsilon]", "4"], " ", 
+     RowBox[{
+      SuperscriptBox["w", 
+       TagBox[
+        RowBox[{"(", "5", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", "7"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.5574627062450647`*^9, 3.557462713827671*^9}, 
+   3.570351916873967*^9, {3.6103623704416447`*^9, 3.610362377131673*^9}, {
+   3.6103630171604958`*^9, 3.610363017335444*^9}, {3.618303190208425*^9, 
+   3.618303202070569*^9}}],
+
+Cell["\<\
+As before, we added the O[\[Epsilon]]^7-term to indicate that we want to do \
+the calculations up to that order. We want to show that this equation only \
+admits one hamiltonian structure. We now calculate the reducing vector \
+directly:\
+\>", "Text",
+ CellChangeTimes->{
+  3.575709495651863*^9, {3.575709551462676*^9, 3.575709557735013*^9}, {
+   3.610362403796887*^9, 3.6103624891193333`*^9}, {3.610363222931711*^9, 
+   3.610363223008552*^9}, {3.618302817085506*^9, 3.6183028442592*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"redVector", "=", 
+   RowBox[{"reducingVector", "[", " ", 
+    RowBox[{"SK", ",", 
+     RowBox[{"w", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{
+  3.61036252120844*^9, {3.618302849999858*^9, 3.618302854406176*^9}}],
+
+Cell["\<\
+We want to calculate the possible Hamiltonian structures. We make the same \
+ansatz as in the KdV case, and transform this structure with the vector field \
+redVector:\
+\>", "Text",
+ CellChangeTimes->{{3.5641426062089453`*^9, 3.564142711472187*^9}, {
+  3.564142745520485*^9, 3.564142753669773*^9}, {3.570351482500765*^9, 
+  3.570351482692601*^9}, {3.610360224357546*^9, 3.6103603299939547`*^9}, {
+  3.610360535976021*^9, 3.610360539431497*^9}, {3.610362530423977*^9, 
+  3.6103625653576393`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"transformedHamOp", "=", 
+   RowBox[{"transformHamiltonianOperator", "[", 
+    RowBox[{"redVector", ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"2", "\[Lambda]", "#"}], "+", 
+          RowBox[{"D", "[", 
+           RowBox[{"#", ",", "x"}], "]"}]}], "&"}], ")"}], "[", 
+       RowBox[{"\[Phi]", "[", 
+        RowBox[{"w", "[", "x", "]"}], "]"}], "]"}], "+", 
+      RowBox[{
+       RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", 
+       RowBox[{"redVector", "[", 
+        RowBox[{"[", "5", "]"}], "]"}]}]}], ",", 
+     RowBox[{"w", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.6103582240800734`*^9, 3.610358241564808*^9}, {
+   3.6103583119731417`*^9, 3.610358312099369*^9}, 3.610358360984069*^9, {
+   3.610358424037057*^9, 3.610358424229136*^9}, {3.6103585333671494`*^9, 
+   3.6103585396966677`*^9}, 3.6103603389589043`*^9, {3.6103625728470917`*^9, 
+   3.6103625751895723`*^9}}],
+
+Cell["\<\
+We extract the equations for \[Phi], in order for the transformedHamOp to be \
+a series in \[Lambda] with the coefficients being differential polynomials:\
+\>", "Text",
+ CellChangeTimes->{{3.610360362095826*^9, 3.610360440839926*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"bracketEquations", "=", 
+   RowBox[{
+    RowBox[{"extractEquationsFromExpression", "[", 
+     RowBox[{"transformedHamOp", ",", 
+      RowBox[{"w", "[", "x", "]"}], ",", "x"}], "]"}], "/.", 
+    RowBox[{
+     RowBox[{"w", "[", "x", "]"}], "\[Rule]", "w"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.610358578169531*^9, 3.6103586479094067`*^9}, {
+   3.610358689708777*^9, 3.610358729448518*^9}, {3.610358879346546*^9, 
+   3.610358881752378*^9}, {3.610358939625436*^9, 3.610358941231484*^9}, {
+   3.6103625858156*^9, 3.610362589125786*^9}, 3.610363160283907*^9}],
+
+Cell["Let us solve the first one :", "Text",
+ CellChangeTimes->{{3.5641426062089453`*^9, 3.564142711472187*^9}, {
+   3.564142745520485*^9, 3.564142753669773*^9}, {3.570351482500765*^9, 
+   3.570351482692601*^9}, {3.5757091946223803`*^9, 3.575709196174485*^9}, {
+   3.5757095740129433`*^9, 3.575709574222026*^9}, 3.610362665787663*^9}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"SKphiSol", "=", 
+  RowBox[{
+   RowBox[{"DSolve", "[", 
+    RowBox[{
+     RowBox[{"bracketEquations", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], ",", "\[Phi]", ",", "w"}], "]"}], "//", 
+   "Flatten"}]}]], "Input",
+ CellChangeTimes->{{3.610362636544175*^9, 3.610362672166862*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\[Phi]", "\[Rule]", 
+   RowBox[{"Function", "[", 
+    RowBox[{
+     RowBox[{"{", "w", "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       SuperscriptBox["w", 
+        RowBox[{"2", "/", "3"}]], " ", 
+       RowBox[{"C", "[", "1", "]"}]}], "+", 
+      RowBox[{"w", " ", 
+       RowBox[{"C", "[", "2", "]"}]}]}]}], "]"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.618302921765127*^9, 3.618303221199665*^9, 
+  3.6183032633897963`*^9}]
+}, Open  ]],
+
+Cell["\<\
+Solve one of the other equations to get equation for C[1] , i.e. :\
+\>", "Text",
+ CellChangeTimes->{{3.564142811318852*^9, 3.564142861980254*^9}, {
+  3.570352059833661*^9, 3.57035206181733*^9}, {3.575707425906962*^9, 
+  3.5757074678190603`*^9}, {3.575709218814267*^9, 3.575709224232731*^9}, {
+  3.6103626897805367`*^9, 3.610362691858955*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"DeleteDuplicates", "[", 
+  RowBox[{
+   RowBox[{"bracketEquations", "/.", "SKphiSol"}], "//", "Simplify"}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.610362706574646*^9, 3.61036272011164*^9}, {
+  3.610363066279994*^9, 3.61036307232518*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"C", "[", "1", "]"}], 
+     SuperscriptBox["w", 
+      RowBox[{"1", "/", "3"}]]], "\[Equal]", "0"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.618302922343067*^9, 3.618303223331339*^9, 
+  3.618303263982123*^9}]
+}, Open  ]],
+
+Cell["\<\
+So C[1] == 0 . We do not have any further constraints, all other equations in \
+bracketEquations are solved:\
+\>", "Text",
+ CellChangeTimes->{{3.575706088428254*^9, 3.575706100597732*^9}, {
+  3.5757093918940687`*^9, 3.575709439404467*^9}, {3.6103631473557673`*^9, 
+  3.610363151473926*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"bracketEquations", "/.", "SKphiSol"}], "/.", 
+    RowBox[{
+     RowBox[{"C", "[", "1", "]"}], "\[Rule]", "0"}]}], "//", "Simplify"}], "//",
+   "DeleteDuplicates"}]], "Input",
+ CellChangeTimes->{{3.564142872134573*^9, 3.564142876166648*^9}, 
+   3.564142989826486*^9, {3.5703520659487953`*^9, 3.5703520742996073`*^9}, {
+   3.57570611370354*^9, 3.575706120142727*^9}, {3.575709408728677*^9, 
+   3.575709415601426*^9}, 3.575709620799182*^9, {3.610363126255485*^9, 
+   3.6103631345799923`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", "True", "}"}]], "Output",
+ CellChangeTimes->{3.618302922389201*^9, 3.6183032259167767`*^9, 
+  3.618303264035347*^9}]
+}, Open  ]],
+
+Cell["\<\
+To find the Hamiltonian structure, we apply the solution to transformedHamOp:\
+\
+\>", "Text",
+ CellChangeTimes->{{3.564142882142037*^9, 3.564142908299411*^9}, {
+   3.564142961636348*^9, 3.56414297278796*^9}, {3.564143004141019*^9, 
+   3.564143006743935*^9}, 3.570352087785194*^9, {3.5757092562565603`*^9, 
+   3.575709318922353*^9}, 3.575709664663011*^9, {3.610363171723588*^9, 
+   3.610363173091305*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"transformedHamOp", "/.", "SKphiSol"}], "/.", 
+   RowBox[{
+    RowBox[{"C", "[", "1", "]"}], "\[Rule]", "0"}]}], "//", 
+  RowBox[{
+   RowBox[{"Collect", "[", 
+    RowBox[{"#", ",", 
+     RowBox[{"C", "[", "_", "]"}]}], "]"}], "&"}]}]], "Input",
+ CellChangeTimes->{
+  3.5641430273723583`*^9, {3.564143074426118*^9, 3.564143085775077*^9}, {
+   3.570352089356513*^9, 3.5703520919322357`*^9}, {3.575609803021812*^9, 
+   3.575609805586335*^9}, {3.575609921312537*^9, 3.575609926277577*^9}, 
+   3.575706140287529*^9, {3.575709626159918*^9, 3.57570965656022*^9}, {
+   3.6103631816946077`*^9, 3.610363189510746*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"C", "[", "2", "]"}], " ", 
+  RowBox[{"(", 
+   RowBox[{
+    FractionBox[
+     RowBox[{
+      SuperscriptBox["\[Epsilon]", "2"], " ", 
+      SuperscriptBox["\[Lambda]", "3"]}], "2"], "+", 
+    RowBox[{"2", " ", "\[Lambda]", " ", 
+     RowBox[{"w", "[", "x", "]"}]}], "+", 
+    RowBox[{
+     SuperscriptBox["w", "\[Prime]",
+      MultilineFunction->None], "[", "x", "]"}]}], ")"}]}]], "Output",
+ CellChangeTimes->{3.618302922462801*^9, 3.618303227734066*^9, 
+  3.618303264117988*^9}]
+}, Open  ]],
+
+Cell["\<\
+This is then the only possible hamiltonian structure for the Sawada - Kotera \
+equation.\
+\>", "Text",
+ CellChangeTimes->{{3.575709337477683*^9, 3.575709374733727*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Example: testing formal integrability", "Section"],
+
+Cell["\<\
+In complete analogy with the Hamiltonian test above, one can test \
+k-integrability of a scalar evolutionary PDE by transforming a general \
+dispersionless symmetry g[u[x]] u'[x] with transformVector and passing g as \
+the fourth argument to extractEquationsFromExpression. As an illustration, \
+consider an arbitrary linear-dispersion perturbation of the Hopf equation up \
+to O[\[Epsilon]]^9:\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"linEq", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"u", "[", "x", "]"}], " ", 
+     RowBox[{
+      SuperscriptBox["u", "\[Prime]",
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{"c1", " ", 
+     SuperscriptBox["\[Epsilon]", "2"], " ", 
+     RowBox[{
+      SuperscriptBox["u", 
+       TagBox[
+        RowBox[{"(", "3", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{"c2", " ", 
+     SuperscriptBox["\[Epsilon]", "4"], " ", 
+     RowBox[{
+      SuperscriptBox["u", 
+       TagBox[
+        RowBox[{"(", "5", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{"c3", " ", 
+     SuperscriptBox["\[Epsilon]", "6"], " ", 
+     RowBox[{
+      SuperscriptBox["u", 
+       TagBox[
+        RowBox[{"(", "7", ")"}],
+        Derivative],
+       MultilineFunction->None], "[", "x", "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", "9"}]}]}], ";"}]], "Input"],
+
+Cell["\<\
+Every equation of this form is 6-integrable for arbitrary constants c1, c2, \
+c3. To test 8-integrability, we compute the reducing vector field and \
+transform the general dispersionless symmetry g[u[x]] u'[x]:\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"redVector", "=", 
+   RowBox[{"reducingVector", "[", 
+    RowBox[{"linEq", ",", 
+     RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"symFlow", "=", 
+   RowBox[{"transformVector", "[", 
+    RowBox[{"redVector", ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"g", "[", 
+        RowBox[{"u", "[", "x", "]"}], "]"}], " ", 
+       RowBox[{
+        SuperscriptBox["u", "\[Prime]",
+         MultilineFunction->None], "[", "x", "]"}]}], "+", 
+      RowBox[{
+       RowBox[{"O", "[", "\[Epsilon]", "]"}], "^", "9"}]}], ",", 
+     RowBox[{"u", "[", "x", "]"}], ",", "x"}], "]"}]}], ";"}]], "Input"],
+
+Cell["\<\
+Passing g to extractEquationsFromExpression treats g[u[x]] and its \
+derivatives as independent variables and extracts the algebraic obstruction \
+on the dispersion coefficients:\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"intEquations", "=", 
+  RowBox[{"extractEquationsFromExpression", "[", 
+   RowBox[{"symFlow", ",", 
+    RowBox[{"u", "[", "x", "]"}], ",", "x", ",", "g"}], "]"}]}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"10", " ", 
+    SuperscriptBox["c2", "2"]}], "\[Equal]", 
+   RowBox[{"7", " ", "c1", " ", "c3"}]}], "}"}]], "Output"]
+}, Open  ]],
+
+Cell["\<\
+This isolates the KdV branch (c2 = c3 = 0) and, for c2 != 0, forces c3 = \
+(10/7) c2^2 / c1. Normalizing c1 = 1/12 = |B_2|/2! and c2 = \[Mu]/720 = \[Mu] \
+|B_4|/4! yields c3 = \[Mu]^2/30240 = \[Mu]^2 |B_6|/6!, reproducing the \
+Bernoulli dispersion relation of the Intermediate Long Wave (ILW) equation. \
+Setting c1 = 0 forces c2 = 0: no nonzero linear-dispersion perturbation \
+starting at \[Epsilon]^4 u_5 is 8-integrable.\
+\>", "Text"]
+}, Open  ]]
+},
+WindowSize->{1017, 705},
+WindowMargins->{{Automatic, 79}, {Automatic, 0}},
+ShowSelection->True,
+FrontEndVersion->"10.0 for Mac OS X x86 (32-bit, 64-bit Kernel) (September 9, \
+2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
